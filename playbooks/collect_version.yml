@@ -1,0 +1,15 @@
+---
+- name: Collect software version from Huawei VRP devices
+  hosts: huawei_vrp
+  gather_facts: false
+
+  tasks:
+    - name: Run display version
+      community.network.ce_command:
+        commands:
+          - display version
+      register: version_output
+
+    - name: Show collected version
+      ansible.builtin.debug:
+        var: version_output.stdout_lines
