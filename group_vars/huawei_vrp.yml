@@ -1,0 +1,7 @@
+---
+# Connection settings for Huawei devices with a compatible VRP CLI.
+# Define usernames/passwords in AWX Credentials; do not store secrets here.
+ansible_connection: ansible.netcommon.network_cli
+ansible_network_os: community.network.ce
+ansible_become: false
+ansible_command_timeout: 60
