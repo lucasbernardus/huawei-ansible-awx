@@ -1,0 +1,15 @@
+---
+- name: Collect interface summary from Huawei VRP devices
+  hosts: huawei_vrp
+  gather_facts: false
+
+  tasks:
+    - name: Run display interface brief
+      community.network.ce_command:
+        commands:
+          - display interface brief
+      register: interface_output
+
+    - name: Show interface summary
+      ansible.builtin.debug:
+        var: interface_output.stdout_lines
